@@ -26,6 +26,11 @@ export function AccountGate({ children }: { children: ReactNode }) {
   const [error, setError] = useState("");
   const [generation, setGeneration] = useState(0);
   const [boundId, setBoundId] = useState<string | null>(null);
+  const [guest, setGuest] = useState(
+    () =>
+      typeof localStorage !== "undefined" &&
+      localStorage.getItem("altameta:guest") === "1",
+  );
   const queue = useRef<SaveQueue | null>(null);
   const currentId = useRef<string | null>(null);
   const saveNow = useRef<() => Promise<void>>(async () => {});
@@ -199,7 +204,31 @@ export function AccountGate({ children }: { children: ReactNode }) {
         Loading account…
       </main>
     );
-  if (!user) return <LoginForm />;
+  if (!user && !guest)
+    return (
+      <LoginForm
+        onSkip={() => {
+          localStorage.setItem("altameta:guest", "1");
+          setGuest(true);
+        }}
+      />
+    );
+  if (!user && guest)
+    return (
+      <Context.Provider value={null}>
+        <button
+          className="fixed right-2 top-1 z-50 rounded bg-background/90 px-2 text-[10px] text-muted-foreground"
+          onClick={() => {
+            localStorage.removeItem("altameta:guest");
+            setGuest(false);
+          }}
+        >
+          Guest mode · Log in
+        </button>
+        {children}
+      </Context.Provider>
+    );
+  if (!user) return null;
   const errorPanel =
     status === "error" ? (
       <main className="fixed inset-0 z-[100] mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-4 bg-background p-6">
@@ -250,7 +279,7 @@ export function AccountGate({ children }: { children: ReactNode }) {
   );
 }
 
-function LoginForm() {
+function LoginForm({ onSkip }: { onSkip: () => void }) {
   const [signup, setSignup] = useState(false);
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -279,7 +308,10 @@ function LoginForm() {
             });
             if (error)
               throw new Error(
-                "Incorrect username or password. Please try again.",
+                error.status === 0 ||
+                  /fetch|network/i.test(error.message)
+                  ? "Account service unreachable. Try again in a moment, or continue as guest."
+                  : "Incorrect username or password. Please try again.",
               );
             setPassword("");
           } catch (e) {
@@ -349,6 +381,18 @@ function LoginForm() {
         >
           {signup ? "Already registered? Log in" : "New here? Create account"}
         </button>
+        <button
+          type="button"
+          disabled={busy}
+          className="w-full rounded-xl border border-border p-4 font-bold disabled:opacity-50"
+          onClick={onSkip}
+        >
+          CONTINUE AS GUEST
+        </button>
+        <p className="text-center text-xs text-muted-foreground">
+          Guest progress stays on this device. Online challenges need an
+          account.
+        </p>
       </form>
       <p className="mt-8 text-center text-xs text-muted-foreground">
         Demo only · No real money
