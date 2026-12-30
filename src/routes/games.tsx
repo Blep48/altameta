@@ -57,12 +57,12 @@ function GameSelection() {
             setShare(null);
           }}
           aria-label="Back to game selection"
-          className="absolute left-5 top-6 grid h-10 w-10 place-items-center rounded-xl border border-border bg-card text-lg text-muted-foreground"
+          className="arcade-btn absolute left-5 top-[4.7rem] grid h-10 w-10 place-items-center rounded-lg bg-secondary text-lg text-foreground"
         >
           ←
         </button>
-        <div className="mt-4 flex items-center gap-4 rounded-3xl border border-border bg-card p-5">
-          <span className="grid h-20 w-20 shrink-0 place-items-center rounded-2xl bg-secondary text-5xl">
+        <div className="panel-inset mt-4 flex items-center gap-4 rounded-2xl p-5">
+          <span className="led-screen grid h-20 w-20 shrink-0 place-items-center rounded-xl text-5xl">
             {selected.icon}
           </span>
           <div className="min-w-0">
@@ -74,8 +74,8 @@ function GameSelection() {
             </p>
           </div>
         </div>
-        <section className="mt-4 rounded-2xl border border-border bg-card p-4">
-          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-primary">
+        <section className="panel-inset mt-4 rounded-xl p-4">
+          <p className="font-pixel text-[8px] uppercase leading-relaxed tracking-wider text-primary">
             How to play
           </p>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -87,7 +87,7 @@ function GameSelection() {
             latency matters.
           </p>
         </section>
-        <section className="mt-4 rounded-2xl border border-border bg-card p-4">
+        <section className="panel-inset mt-4 rounded-xl p-4">
           <div className="flex items-center justify-between">
             <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
               Choose stake
@@ -106,7 +106,7 @@ function GameSelection() {
                 type="button"
                 disabled={friendPayment === "demo" && profile.coins < a * 100}
                 onClick={() => setWagerEur(a)}
-                className={`rounded-xl border px-2 py-3 font-display text-sm font-bold disabled:opacity-30 ${wagerEur === a ? "border-primary bg-primary/15 text-primary" : "border-border bg-background"}`}
+                className={`arcade-btn rounded-lg px-2 py-3 font-display text-sm font-bold disabled:opacity-30 ${wagerEur === a ? "bg-gold text-black" : "bg-secondary text-foreground"}`}
               >
                 €{a}
               </button>
@@ -122,7 +122,7 @@ function GameSelection() {
               search: { game: selected.id, friend: "", ladder: "start" },
             })
           }
-          className="mt-3 w-full rounded-3xl border border-primary bg-primary/10 py-4 font-display text-sm font-bold tracking-[0.18em] text-primary disabled:opacity-30"
+          className="arcade-btn mt-4 w-full rounded-xl bg-primary py-4 font-pixel text-[11px] tracking-wider text-primary-foreground disabled:opacity-30"
         >
           ∞ PLAY THE LADDER · €{wagerEur} DEMO
         </button>
@@ -134,14 +134,14 @@ function GameSelection() {
           <button
             type="button"
             onClick={() => setFriendPayment("demo")}
-            className={`rounded-xl border py-3 text-[10px] font-bold tracking-[.12em] ${friendPayment === "demo" ? "border-primary bg-primary/15 text-primary" : "border-border"}`}
+            className={`arcade-btn rounded-lg py-3 font-pixel text-[8px] tracking-wider ${friendPayment === "demo" ? "bg-cyan text-black" : "bg-secondary text-foreground"}`}
           >
             FRIEND · DEMO
           </button>
           <button
             type="button"
             onClick={() => setFriendPayment("in_person")}
-            className={`rounded-xl border py-3 text-[10px] font-bold tracking-[.12em] ${friendPayment === "in_person" ? "border-primary bg-primary/15 text-primary" : "border-border"}`}
+            className={`arcade-btn rounded-lg py-3 font-pixel text-[8px] tracking-wider ${friendPayment === "in_person" ? "bg-cyan text-black" : "bg-secondary text-foreground"}`}
           >
             FRIEND · IN PERSON
           </button>
@@ -181,7 +181,7 @@ function GameSelection() {
               setCreating(false);
             }
           }}
-          className="mt-3 w-full rounded-3xl border border-primary/50 bg-card py-4 font-display text-sm font-bold tracking-[0.18em] text-primary disabled:opacity-30"
+          className="arcade-btn mt-4 w-full rounded-xl bg-accent py-4 font-pixel text-[11px] tracking-wider text-white disabled:opacity-30"
         >
           {creating ? "CREATING…" : "CHALLENGE A FRIEND · 24H"}
         </button>
@@ -191,7 +191,7 @@ function GameSelection() {
           </p>
         )}
         {share && (
-          <div className="mt-3 rounded-2xl border border-border bg-card p-4 text-center">
+          <div className="led-screen mt-4 rounded-xl p-4 text-center">
             <p className="text-[10px] uppercase tracking-[.2em] text-muted-foreground">
               Challenge code · valid for 24 hours
             </p>
@@ -237,7 +237,7 @@ function GameSelection() {
   return (
     <Screen>
       <TopBar title="SELECT GAME" back="/" />
-      <p className="text-center text-xs uppercase tracking-[0.2em] text-muted-foreground">
+      <p className="text-center font-pixel text-[9px] uppercase leading-relaxed tracking-wider text-gold">
         Balance {formatEuro(profile.coins)}
       </p>
       <ul className="mt-6 space-y-3">
@@ -251,10 +251,10 @@ function GameSelection() {
               type="button"
               disabled={!g.available}
               onClick={() => setSelected(g)}
-              className="grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-border bg-card px-3 py-4 text-left active:scale-[0.98] disabled:opacity-45"
+              className="panel-inset grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl px-3 py-4 text-left transition-transform active:translate-y-1 disabled:opacity-45"
             >
               <span className="flex shrink-0 items-center gap-2">
-                <span className="grid h-12 w-12 place-items-center rounded-xl bg-secondary text-2xl">
+                <span className="led-screen grid h-12 w-12 place-items-center rounded-lg text-2xl">
                   {g.icon}
                 </span>
                 <GamePreview id={g.id} />
@@ -267,7 +267,7 @@ function GameSelection() {
                   {g.tagline}
                 </span>
               </span>
-              <span className="rounded-full bg-primary px-3 py-1 text-[10px] font-bold uppercase text-primary-foreground">
+              <span className="arcade-btn rounded-md bg-primary px-2.5 py-1.5 font-pixel text-[8px] uppercase text-primary-foreground">
                 {g.available ? "Open" : "Soon"}
               </span>
             </button>
@@ -279,7 +279,7 @@ function GameSelection() {
 }
 function GamePreview({ id }: { id: string }) {
   const b =
-    "relative h-12 w-16 overflow-hidden rounded-xl border border-border bg-background";
+    "led-screen relative h-12 w-16 overflow-hidden rounded-lg";
   if (id === "reaction")
     return (
       <span className={b}>

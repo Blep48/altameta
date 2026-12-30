@@ -234,7 +234,7 @@ function Fighter({
   rating: number;
 }) {
   return (
-    <div className="min-w-0 rounded-2xl border border-border bg-card px-3 py-5 text-center">
+    <div className="min-w-0 panel-inset rounded-xl px-3 py-5 text-center">
       <span className="text-4xl">{avatar}</span>
       <span className="mt-2 block truncate text-sm font-semibold">{name}</span>
       <span className="block text-xs tabular-nums text-muted-foreground">

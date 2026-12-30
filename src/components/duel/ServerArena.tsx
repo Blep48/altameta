@@ -508,11 +508,16 @@ export function ServerArena({ game }: { game: Game }) {
   };
   if (!activeMatch) return null;
   return (
-    <main className="mx-auto flex h-[100dvh] w-full max-w-md touch-none select-none flex-col overflow-hidden bg-background">
+    <main className="cabinet-bezel relative mx-auto flex h-[100dvh] w-full max-w-md touch-none select-none flex-col overflow-hidden bg-background">
+      <div aria-hidden className="marquee-strip flex shrink-0 items-center justify-between px-4 py-1.5">
+        <span className="font-pixel text-[8px] text-black/80">ALTAMETA</span>
+        <span className="font-pixel text-[8px] text-black/80">VS MODE</span>
+        <span className="font-pixel text-[8px] text-black/80">1P · 2P</span>
+      </div>
       <MatchBalance coins={profile.coins} wagerEur={wagerEur} />
       <div className="flex items-center justify-between px-5 py-2">
         <div className="text-xs">
-          <b>{MINIGAMES.find((g) => g.id === game)?.name}</b>
+          <b className="font-pixel text-[10px] leading-relaxed [text-shadow:2px_2px_0_rgba(255,46,154,0.7)]">{MINIGAMES.find((g) => g.id === game)?.name}</b>
           <p className="text-muted-foreground">
             vs {activeMatch.opponent.username}
           </p>

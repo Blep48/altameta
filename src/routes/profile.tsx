@@ -34,7 +34,7 @@ function Profile() {
     <Screen>
       <TopBar title="PROFILE" back="/" />
 
-      <section className="rounded-3xl border border-border bg-card px-5 py-6 text-center">
+      <section className="panel-inset rounded-2xl px-5 py-6 text-center">
         <span className="text-5xl">{profile.avatar}</span>
         <input
           readOnly={!!login}

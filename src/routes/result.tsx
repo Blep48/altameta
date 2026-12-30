@@ -197,7 +197,7 @@ function Result() {
         <button
           type="button"
           onClick={() => navigate({ to: "/" })}
-          className="mt-6 w-full rounded-2xl bg-primary py-5 font-display text-lg font-black tracking-[.22em] text-primary-foreground"
+          className="mt-6 w-full arcade-btn rounded-xl bg-primary py-5 font-display text-lg font-black tracking-[.22em] text-primary-foreground"
         >
           BACK TO HOME
         </button>
@@ -431,7 +431,7 @@ function Result() {
                     },
                   })
                 }
-                className="mt-4 w-full rounded-2xl bg-primary py-4 font-display text-sm font-black tracking-[.16em] text-primary-foreground"
+                className="mt-4 w-full arcade-btn rounded-xl bg-primary py-4 font-display text-sm font-black tracking-[.16em] text-primary-foreground"
               >
                 CONTINUE · RISK THE RUN
               </button>
@@ -469,7 +469,7 @@ function Result() {
       <div className="mt-8 space-y-3">
         <Link
           to="/games"
-          className={`block rounded-2xl bg-primary py-5 text-center font-display text-xl font-bold tracking-[0.25em] text-primary-foreground ${
+          className={`block arcade-btn rounded-xl bg-primary py-5 text-center font-display text-xl font-bold tracking-[0.25em] text-primary-foreground ${
             canPlay ? "" : "pointer-events-none opacity-40"
           }`}
         >
@@ -477,7 +477,7 @@ function Result() {
         </Link>
         <Link
           to="/"
-          className="block rounded-2xl border border-border bg-card py-4 text-center font-display text-sm font-bold tracking-[0.25em]"
+          className="block panel-inset rounded-xl py-4 text-center font-display text-sm font-bold tracking-[0.25em]"
         >
           BACK TO HOME
         </Link>
@@ -528,7 +528,7 @@ function Delta({
   positive: boolean;
 }) {
   return (
-    <div className="rounded-2xl border border-border bg-card px-4 py-3 text-center">
+    <div className="panel-inset rounded-xl px-4 py-3 text-center">
       <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
         {label}
       </p>

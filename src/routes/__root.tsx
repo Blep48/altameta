@@ -116,7 +116,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           name: "twitter:image:alt",
           content: "ALTAMETA — Arcade duels · Demo balance",
         },
-        { name: "theme-color", content: "#0b0d12" },
+        { name: "theme-color", content: "#140b2e" },
       ],
       links: [
         {
@@ -131,7 +131,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         },
         {
           rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap",
+          href: "https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;700&display=swap",
         },
         { rel: "icon", href: "/altameta-icon.svg", type: "image/svg+xml" },
         { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },

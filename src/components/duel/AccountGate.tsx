@@ -286,11 +286,19 @@ function LoginForm({ onSkip }: { onSkip: () => void }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-6 py-10">
-      <h1 className="font-display text-4xl font-bold tracking-widest text-primary">
+    <main className="cabinet-bezel relative mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center overflow-hidden bg-background px-6 py-10 sm:my-5 sm:min-h-[calc(100dvh-2.5rem)] sm:rounded-[1.6rem]">
+      <div aria-hidden className="marquee-strip absolute inset-x-0 top-0 flex items-center justify-between px-4 py-2">
+        <span className="font-pixel text-[9px] text-black/80">ALTAMETA</span>
+        <span className="coin-blink font-pixel text-[8px] text-black/80">INSERT COIN</span>
+        <span className="font-pixel text-[9px] text-black/80">1P · 2P</span>
+      </div>
+      <h1 className="pixel-title text-center text-[1.7rem] leading-none text-primary">
         ALTAMETA
       </h1>
-      <p className="mt-3 text-sm text-muted-foreground">
+      <p className="mt-4 text-center font-pixel text-[8px] uppercase leading-relaxed tracking-wider text-cyan">
+        Press start
+      </p>
+      <p className="mt-3 text-center text-sm text-muted-foreground">
         Your balance, scores and challenges. On every device.
       </p>
       <form
@@ -333,7 +341,7 @@ function LoginForm({ onSkip }: { onSkip: () => void }) {
             autoComplete="username"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            className="mt-2 w-full rounded-xl border border-border bg-card p-3"
+            className="led-screen mt-2 w-full rounded-lg p-3 text-foreground outline-none focus:border-primary"
           />
         </label>
         <p className="text-xs text-muted-foreground">
@@ -349,7 +357,7 @@ function LoginForm({ onSkip }: { onSkip: () => void }) {
             autoComplete={signup ? "new-password" : "current-password"}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="mt-2 w-full rounded-xl border border-border bg-card p-3"
+            className="led-screen mt-2 w-full rounded-lg p-3 text-foreground outline-none focus:border-primary"
           />
         </label>
         {signup && (
@@ -366,7 +374,7 @@ function LoginForm({ onSkip }: { onSkip: () => void }) {
         )}
         <button
           disabled={busy}
-          className="w-full rounded-xl bg-primary p-4 font-bold text-primary-foreground disabled:opacity-50"
+          className="arcade-btn w-full rounded-xl bg-primary p-4 font-pixel text-[11px] tracking-wider text-primary-foreground disabled:opacity-50"
         >
           {busy ? "Please wait…" : signup ? "CREATE ACCOUNT" : "LOG IN"}
         </button>
@@ -384,7 +392,7 @@ function LoginForm({ onSkip }: { onSkip: () => void }) {
         <button
           type="button"
           disabled={busy}
-          className="w-full rounded-xl border border-border p-4 font-bold disabled:opacity-50"
+          className="arcade-btn w-full rounded-xl bg-accent p-4 font-pixel text-[11px] tracking-wider text-white disabled:opacity-50"
           onClick={onSkip}
         >
           CONTINUE AS GUEST

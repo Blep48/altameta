@@ -17,6 +17,7 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --font-display: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --font-pixel: "Press Start 2P", "Chakra Petch", monospace;
   --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -42,27 +43,27 @@
 }
 
 :root {
-  --radius: 1rem;
-  --background: oklch(0.14 0.02 260);
+  --radius: 0.45rem;
+  --background: oklch(0.11 0.035 275);
   --foreground: oklch(0.97 0.01 240);
-  --card: oklch(0.19 0.025 262);
+  --card: oklch(0.17 0.04 272);
   --card-foreground: oklch(0.97 0.01 240);
-  --popover: oklch(0.19 0.025 262);
+  --popover: oklch(0.17 0.04 272);
   --popover-foreground: oklch(0.97 0.01 240);
-  --primary: oklch(0.85 0.23 145);
+  --primary: oklch(0.87 0.24 142);
   --primary-foreground: oklch(0.16 0.04 150);
-  --secondary: oklch(0.26 0.03 262);
+  --secondary: oklch(0.24 0.05 275);
   --secondary-foreground: oklch(0.97 0.01 240);
-  --muted: oklch(0.24 0.025 262);
+  --muted: oklch(0.22 0.04 272);
   --muted-foreground: oklch(0.7 0.03 258);
-  --accent: oklch(0.72 0.25 330);
+  --accent: oklch(0.7 0.27 335);
   --accent-foreground: oklch(0.15 0.03 330);
   --destructive: oklch(0.68 0.22 20);
   --destructive-foreground: oklch(0.98 0.01 20);
-  --gold: oklch(0.85 0.16 90);
-  --cyan: oklch(0.82 0.15 200);
-  --border: oklch(0.3 0.03 262);
-  --input: oklch(0.3 0.03 262);
+  --gold: oklch(0.88 0.18 92);
+  --cyan: oklch(0.85 0.16 205);
+  --border: oklch(0.36 0.06 275);
+  --input: oklch(0.36 0.06 275);
   --ring: oklch(0.85 0.23 145);
 }
 
@@ -71,9 +72,20 @@
     border-color: var(--color-border);
   }
 
-  html,
+  html {
+    background-color: oklch(0.07 0.03 275);
+  }
+
   body {
-    background-color: var(--color-background);
+    background:
+      radial-gradient(60rem 34rem at 15% -10%, oklch(0.45 0.22 335 / 0.28), transparent 60%),
+      radial-gradient(60rem 34rem at 85% -10%, oklch(0.5 0.18 205 / 0.22), transparent 60%),
+      radial-gradient(50rem 30rem at 50% 115%, oklch(0.55 0.2 142 / 0.16), transparent 60%),
+      linear-gradient(oklch(1 0 0 / 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(1 0 0 / 0.035) 1px, transparent 1px),
+      oklch(0.07 0.03 275);
+    background-size: auto, auto, auto, 34px 34px, 34px 34px, auto;
+    background-attachment: fixed;
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-tap-highlight-color: transparent;
@@ -97,6 +109,28 @@
   img,
   svg {
     -webkit-user-drag: none;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: white;
+  }
+
+  /* CRT glass: scanlines + vignette over the whole cabinet */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        oklch(0 0 0 / 0.14) 0 1px,
+        transparent 1px 3px
+      ),
+      radial-gradient(120% 90% at 50% 45%, transparent 62%, oklch(0 0 0 / 0.42) 100%);
+    mix-blend-mode: multiply;
   }
 }
 
@@ -193,3 +227,114 @@
 @keyframes arena-feedback-fade { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes arena-input-pulse { 0% { box-shadow: inset 0 0 0 3px var(--primary); opacity: .9; } 100% { box-shadow: inset 0 0 0 1px var(--primary); opacity: 0; } }
 .arena-input-pulse { animation: arena-input-pulse 180ms ease-out forwards; }
+
+/* ---------- Arcade cabinet kit ---------- */
+
+@utility cabinet-bezel {
+  border: 3px solid oklch(0.3 0.05 275);
+  box-shadow:
+    inset 0 0 0 2px oklch(0 0 0 / 0.65),
+    inset 0 0 42px oklch(0 0 0 / 0.55),
+    0 0 0 1px oklch(1 0 0 / 0.06),
+    0 24px 70px oklch(0 0 0 / 0.65),
+    0 0 46px oklch(0.6 0.24 335 / 0.16);
+}
+
+@utility marquee-strip {
+  background:
+    linear-gradient(90deg, var(--accent), oklch(0.62 0.24 300) 32%, var(--cyan) 68%, var(--primary));
+  box-shadow: inset 0 -3px 0 oklch(0 0 0 / 0.35), inset 0 2px 0 oklch(1 0 0 / 0.35);
+}
+
+@utility panel-inset {
+  background:
+    linear-gradient(180deg, oklch(1 0 0 / 0.045), transparent 42%),
+    var(--card);
+  border: 2px solid var(--border);
+  box-shadow:
+    inset 0 2px 0 oklch(1 0 0 / 0.07),
+    inset 0 -10px 22px oklch(0 0 0 / 0.28),
+    0 5px 0 oklch(0 0 0 / 0.45);
+}
+
+@utility led-screen {
+  background:
+    repeating-linear-gradient(0deg, oklch(0 0 0 / 0.22) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 160% at 50% 0%, oklch(0.3 0.09 150 / 0.55), transparent 70%),
+    oklch(0.1 0.04 160);
+  border: 2px solid oklch(0.38 0.09 155);
+  box-shadow:
+    inset 0 0 22px oklch(0 0 0 / 0.75),
+    inset 0 0 6px oklch(0.87 0.24 142 / 0.35),
+    0 5px 0 oklch(0 0 0 / 0.45);
+}
+
+@utility arcade-btn {
+  border: 2px solid oklch(0 0 0 / 0.55);
+  box-shadow:
+    inset 0 3px 0 oklch(1 0 0 / 0.4),
+    inset 0 -6px 0 oklch(0 0 0 / 0.22),
+    0 7px 0 oklch(0 0 0 / 0.6),
+    0 12px 26px oklch(0 0 0 / 0.45);
+  transition: transform 90ms ease, box-shadow 90ms ease, filter 120ms ease;
+}
+.arcade-btn:hover { filter: brightness(1.07); }
+.arcade-btn:active {
+  transform: translateY(5px);
+  box-shadow:
+    inset 0 3px 0 oklch(1 0 0 / 0.4),
+    inset 0 -3px 0 oklch(0 0 0 / 0.22),
+    0 2px 0 oklch(0 0 0 / 0.6),
+    0 6px 16px oklch(0 0 0 / 0.45);
+}
+
+@utility pixel-title {
+  font-family: var(--font-pixel);
+  text-shadow:
+    3px 3px 0 oklch(0.45 0.24 335),
+    6px 6px 0 oklch(0 0 0 / 0.55),
+    0 0 26px color-mix(in oklab, var(--primary) 55%, transparent);
+}
+
+@keyframes coin-blink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0.18; }
+}
+.coin-blink { animation: coin-blink 1.15s steps(1) infinite; }
+
+@keyframes marquee-chase {
+  from { background-position: 0 0; }
+  to { background-position: 56px 0; }
+}
+.marquee-lights {
+  background-image: radial-gradient(circle, oklch(0.95 0.16 95) 0 3px, oklch(0.75 0.18 70 / 0.25) 4px, transparent 5px);
+  background-size: 28px 14px;
+  background-repeat: repeat-x;
+  background-position: center;
+  animation: marquee-chase 0.9s linear infinite;
+  filter: drop-shadow(0 0 6px oklch(0.9 0.18 92 / 0.8));
+}
+
+.joystick-base {
+  background: radial-gradient(circle at 50% 42%, oklch(0.32 0.04 275), oklch(0.13 0.03 275) 72%);
+  box-shadow: inset 0 3px 8px oklch(0 0 0 / 0.8), inset 0 -2px 0 oklch(1 0 0 / 0.12);
+}
+.joystick-ball {
+  background: radial-gradient(circle at 32% 28%, oklch(0.95 0.08 20), oklch(0.62 0.24 18) 55%, oklch(0.38 0.18 18));
+  box-shadow: 0 6px 14px oklch(0 0 0 / 0.55), inset 0 -5px 9px oklch(0 0 0 / 0.4);
+}
+.cabinet-button {
+  box-shadow:
+    inset 0 4px 6px oklch(1 0 0 / 0.45),
+    inset 0 -7px 10px oklch(0 0 0 / 0.38),
+    0 5px 0 oklch(0 0 0 / 0.55),
+    0 9px 16px oklch(0 0 0 / 0.45);
+}
+.coin-slot {
+  background: linear-gradient(180deg, oklch(0.42 0.03 275), oklch(0.2 0.03 275));
+  box-shadow: inset 0 2px 0 oklch(1 0 0 / 0.22), inset 0 -3px 6px oklch(0 0 0 / 0.6), 0 4px 0 oklch(0 0 0 / 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coin-blink, .marquee-lights { animation: none; }
+}

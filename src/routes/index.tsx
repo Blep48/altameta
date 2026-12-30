@@ -151,27 +151,27 @@ function Home() {
       )}
       <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
         <div className="min-w-0">
-          <h1 className="font-display text-[2.05rem] font-bold tracking-[0.18em] text-primary text-glow">
+          <h1 className="pixel-title text-[1.55rem] leading-none text-primary">
             ALTAMETA
           </h1>
-          <p className="mt-1 text-xs uppercase tracking-[0.2em] text-muted-foreground">
-            1v1 arcade · play money
+          <p className="mt-2.5 font-pixel text-[8px] uppercase leading-relaxed tracking-wider text-cyan">
+            1v1 arcade duels
           </p>
         </div>
         <button
           type="button"
           onClick={toggleMuted}
           aria-label={muted ? "Unmute sounds" : "Mute sounds"}
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-border bg-card text-lg"
+          className="arcade-btn grid h-11 w-11 shrink-0 place-items-center rounded-full bg-accent text-lg"
         >
           {muted ? "🔇" : "🔊"}
         </button>
       </header>
 
-      <section className="mt-6 flex items-center justify-between rounded-2xl border border-border bg-card px-4 py-4 neon-glow">
+      <section className="led-screen mt-6 flex items-center justify-between rounded-xl px-4 py-4">
         <div className="min-w-0">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-            Demo Balance
+          <p className="font-pixel text-[8px] uppercase leading-relaxed tracking-wider text-primary/70">
+            Credit · Demo
           </p>
           <p className="font-display text-3xl font-bold tabular-nums text-primary">
             {formatEuro(profile.coins)}
@@ -179,7 +179,7 @@ function Home() {
         </div>
         <Link
           to="/profile"
-          className="flex shrink-0 items-center gap-3 rounded-xl bg-secondary px-3 py-2"
+          className="panel-inset flex shrink-0 items-center gap-3 rounded-xl px-3 py-2"
         >
           <span className="text-2xl">{profile.avatar}</span>
           <span className="min-w-0">
@@ -204,18 +204,18 @@ function Home() {
           );
           setWithdrawOpen(true);
         }}
-        className="mt-3 w-full rounded-2xl border border-primary/60 bg-primary/10 py-3 font-display text-xs font-bold tracking-[.2em] text-primary"
+        className="arcade-btn mt-3 w-full rounded-xl bg-gold py-3 font-pixel text-[9px] tracking-wider text-black"
       >
         WITHDRAW DEMO BALANCE
       </button>
 
       <Link
         to="/games"
-        className="mt-6 grid place-items-center rounded-3xl bg-primary py-8 font-display text-3xl font-bold tracking-[0.35em] text-primary-foreground transition-transform duration-150 active:scale-[0.97] neon-glow aria-disabled:opacity-40"
+        className="arcade-btn mt-7 grid place-items-center rounded-2xl bg-primary py-8 font-pixel text-2xl tracking-wider text-primary-foreground aria-disabled:opacity-40"
         aria-disabled={!canPlay}
       >
         PLAY
-        <span className="mt-1 text-[11px] font-semibold tracking-[0.2em] opacity-80">
+        <span className="mt-3 font-pixel text-[8px] tracking-wider opacity-75">
           CHOOSE YOUR STAKE
         </span>
       </Link>
@@ -228,7 +228,7 @@ function Home() {
 
       <section className="mt-6 grid grid-cols-2 gap-3">
         {ladder?.active && (
-          <div className="col-span-2 rounded-2xl border border-primary p-4">
+          <div className="panel-inset col-span-2 rounded-xl p-4">
             <p>
               LADDER · {ladder.streak} wins ·{" "}
               {formatEuro(ladderPrizeUnits(ladder))}
@@ -251,7 +251,7 @@ function Home() {
           </div>
         )}
         {sessions.length > 0 && (
-          <div className="col-span-2 rounded-2xl border border-border p-4">
+          <div className="panel-inset col-span-2 rounded-xl p-4">
             <p>YOUR FRIEND CHALLENGES</p>
             {sessions.map((code) => (
               <Link
@@ -281,32 +281,32 @@ function Home() {
       <section className="mt-6 grid grid-cols-2 gap-3">
         <Link
           to="/leaderboard"
-          className="rounded-2xl border border-border bg-card px-4 py-4 text-center font-display text-sm font-bold tracking-[0.2em]"
+          className="arcade-btn rounded-xl bg-cyan px-4 py-4 text-center font-pixel text-[10px] tracking-wider text-black"
         >
           🏆 RANKS
         </Link>
         <Link
           to="/profile"
-          className="rounded-2xl border border-border bg-card px-4 py-4 text-center font-display text-sm font-bold tracking-[0.2em]"
+          className="arcade-btn rounded-xl bg-accent px-4 py-4 text-center font-pixel text-[10px] tracking-wider text-white"
         >
           👤 PROFILE
         </Link>
       </section>
 
       <section className="mt-7">
-        <h2 className="text-[11px] font-semibold uppercase tracking-[0.25em] text-muted-foreground">
+        <h2 className="font-pixel text-[9px] uppercase leading-relaxed tracking-wider text-gold">
           Recent matches
         </h2>
         <ul className="mt-3 space-y-2">
           {history.length === 0 && (
-            <li className="rounded-2xl border border-dashed border-border px-4 py-6 text-center text-sm text-muted-foreground">
+            <li className="panel-inset rounded-xl border-dashed px-4 py-6 text-center text-sm text-muted-foreground">
               No duels yet. Hit PLAY to start your record.
             </li>
           )}
           {history.slice(0, 5).map((m) => (
             <li
               key={m.id}
-              className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3"
+              className="panel-inset grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl px-4 py-3"
             >
               <span className="text-xl">{m.opponentAvatar}</span>
               <span className="min-w-0">

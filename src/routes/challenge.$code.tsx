@@ -187,7 +187,7 @@ function Challenge() {
           (mine.role === "guest" && c.guest_score == null)) && (
           <button
             onClick={play}
-            className="mt-5 w-full rounded-2xl bg-primary py-5 font-display text-lg font-black tracking-[.18em] text-primary-foreground"
+            className="mt-5 w-full arcade-btn rounded-xl bg-primary py-5 font-display text-lg font-black tracking-[.18em] text-primary-foreground"
           >
             PLAY YOUR RUN
           </button>
@@ -196,7 +196,7 @@ function Challenge() {
         <button
           disabled={accepting}
           onClick={accept}
-          className="mt-5 w-full rounded-2xl bg-primary py-5 font-display text-lg font-black tracking-[.18em] text-primary-foreground"
+          className="mt-5 w-full arcade-btn rounded-xl bg-primary py-5 font-display text-lg font-black tracking-[.18em] text-primary-foreground"
         >
           ACCEPT & PLAY
         </button>
@@ -233,7 +233,7 @@ function Score({
   mode: "high" | "low";
 }) {
   return (
-    <div className="rounded-2xl border border-border bg-card p-4 text-center">
+    <div className="panel-inset rounded-xl p-4 text-center">
       <p className="truncate text-xs font-bold">{name}</p>
       <p className="mt-2 font-display text-2xl font-black tabular-nums">
         {score == null ? "—" : score}
