@@ -92,7 +92,7 @@ function Home() {
   return (
     <Screen>
       {paymentToast != null && (
-        <div className="fixed left-1/2 top-[max(12px,env(safe-area-inset-top))] z-50 w-[calc(100%-24px)] max-w-md -translate-x-1/2 animate-pop rounded-[1.35rem] border border-white/10 bg-[#25252b]/95 px-4 py-3 text-white shadow-2xl backdrop-blur-xl">
+        <div className="fixed left-1/2 top-[max(12px,env(safe-area-inset-top))] z-50 w-[calc(100%-24px)] max-w-md -translate-x-1/2 animate-pop rounded-[1.35rem] border border-white/10 bg-[#25252b]/95 px-4 py-3 text-white shadow-2xl">
           <div className="flex items-center gap-3">
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary font-display text-sm font-black text-black">
               A

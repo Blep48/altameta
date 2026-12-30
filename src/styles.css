@@ -395,3 +395,16 @@
   .coin-rain, .winner-bounce { animation: none; }
   .coin-rain { display: none; }
 }
+
+/* Performance: keep animated layers on the compositor, no paint-heavy effects */
+.coin-rain { will-change: transform, opacity; }
+.winner-bounce { will-change: transform; }
+@media (max-width: 768px) {
+  /* Big soft shadows are the main mobile repaint cost: trim them. */
+  .jackpot-banner, .gameover-banner, .led-screen, .cabinet-bezel {
+    box-shadow:
+      inset 0 0 24px oklch(0 0 0 / 0.55),
+      0 0 0 2px oklch(0 0 0 / 0.6),
+      0 5px 0 oklch(0 0 0 / 0.5);
+  }
+}

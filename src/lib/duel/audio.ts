@@ -149,7 +149,13 @@ export function startMusic(style: MusicStyle): () => void {
 
 // Short feedback only; music remains the existing MP3 soundtrack.
 let effectsContext: AudioContext | null = null;
-function tone(frequency: number, duration = 0.065, delay = 0) {
+function tone(
+  frequency: number,
+  duration = 0.065,
+  delay = 0,
+  type: OscillatorType = "sine",
+  volume = 0.075,
+) {
   if (muted || typeof window === "undefined" || document.hidden) return;
   try {
     effectsContext ??= new AudioContext();
@@ -158,10 +164,10 @@ function tone(frequency: number, duration = 0.065, delay = 0) {
     const oscillator = ctx.createOscillator(),
       gain = ctx.createGain(),
       t = ctx.currentTime + delay;
-    oscillator.type = "sine";
+    oscillator.type = type;
     oscillator.frequency.value = frequency;
     gain.gain.setValueAtTime(0, t);
-    gain.gain.linearRampToValueAtTime(0.075, t + 0.008);
+    gain.gain.linearRampToValueAtTime(volume, t + 0.008);
     gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
     oscillator.connect(gain);
     gain.connect(ctx.destination);
@@ -193,4 +199,36 @@ export const sfx = {
   search: () => tone(330, 0.025),
   note: (frequency: number) => tone(frequency, 0.09),
   miss: () => tone(140, 0.12),
+  /** Metallic coin clink: two bright square partials, very short. */
+  coin: (pitch = 1) => {
+    tone(2093 * pitch, 0.07, 0, "square", 0.045);
+    tone(2637 * pitch, 0.16, 0.045, "square", 0.04);
+    tone(3136 * pitch, 0.1, 0.09, "triangle", 0.03);
+  },
+  /**
+   * "Birubiru": fast rising arpeggio while the multiplier climbs.
+   * Higher steps start higher and run faster/brighter.
+   */
+  multiplierRise: (step: number, intensity = 0) => {
+    const base = 523 * Math.pow(1.059, Math.min(step, 14));
+    const notes = 7 + Math.round(intensity * 6);
+    const gap = 0.052 - intensity * 0.02;
+    for (let i = 0; i < notes; i++) {
+      tone(
+        base * Math.pow(2, i / 7),
+        0.09,
+        i * gap,
+        i % 2 ? "triangle" : "square",
+        0.038,
+      );
+    }
+  },
+  cashoutFanfare: () => {
+    [523, 659, 784, 1047, 1319, 1568].forEach((f, i) =>
+      tone(f, 0.22, i * 0.09, "square", 0.05),
+    );
+    for (let i = 0; i < 5; i++) {
+      tone(2093 * (1 + i * 0.06), 0.14, 0.5 + i * 0.07, "square", 0.035);
+    }
+  },
 };

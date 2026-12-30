@@ -3,6 +3,7 @@ import { Coins, Crown, FastForward, Swords } from "lucide-react";
 import { AvatarIcon } from "./icons";
 import { formatEuro } from "@/lib/duel/economy";
 import { ladderMultiplier } from "@/lib/duel/ladder";
+import { sfx } from "@/lib/duel/audio";
 
 export interface CashoutOpponent {
   name: string;
@@ -45,6 +46,8 @@ export function CashoutCelebration({
   const total = durations.reduce((a, b) => a + b, 0);
   const [elapsed, setElapsed] = useState(0);
   const doneRef = useRef(false);
+  const soundedStep = useRef(-1);
+  const fanfarePlayed = useRef(false);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -87,6 +90,22 @@ export function CashoutCelebration({
   const abbreviated = streak > 10 && step < 5;
   const intensity = streak <= 1 ? 0.25 : step / (streak - 1);
 
+  useEffect(() => {
+    if (finished) {
+      if (!fanfarePlayed.current) {
+        fanfarePlayed.current = true;
+        sfx.cashoutFanfare();
+      }
+      return;
+    }
+    if (local >= 0.38 && soundedStep.current !== step) {
+      soundedStep.current = step;
+      sfx.coin(1 + step * 0.045);
+      sfx.multiplierRise(step, intensity);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step, local >= 0.38, finished]);
+
   const prizeAt = (s: number) =>
     Math.round(wagerEur * 100 * ladderMultiplier(s));
   const absorb = Math.min(1, Math.max(0, (local - 0.38) / 0.42));
@@ -121,7 +140,7 @@ export function CashoutCelebration({
         }}
       />
       {intensity > 0.45 &&
-        Array.from({ length: Math.round(4 + intensity * 10) }, (_, i) => (
+        Array.from({ length: Math.round(3 + intensity * 7) }, (_, i) => (
           <span
             key={i}
             aria-hidden
@@ -150,7 +169,8 @@ export function CashoutCelebration({
               className="panel-inset w-full max-w-xs rounded-2xl px-5 py-5 text-center"
               style={{
                 opacity: 1 - absorb * 0.85,
-                transform: `translateY(${absorb * 46}vh) scale(${1 - absorb * 0.55})`,
+                transform: `translate3d(0, ${absorb * 46}vh, 0) scale(${1 - absorb * 0.55})`,
+                willChange: "transform, opacity",
               }}
             >
               <p className="flex items-center justify-center gap-2 font-pixel text-[8px] uppercase tracking-wider text-destructive">
@@ -188,7 +208,8 @@ export function CashoutCelebration({
         <div
           className="jackpot-banner relative overflow-hidden rounded-2xl px-5 py-5 text-center"
           style={{
-            transform: `translateY(${-climb * 18}px) scale(${1 + intensity * 0.03})`,
+            transform: `translate3d(0, ${-climb * 18}px, 0)`,
+            willChange: "transform",
           }}
         >
           <div className="relative flex items-center justify-center gap-3">

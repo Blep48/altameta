@@ -6,6 +6,7 @@ import { formatEuro, settlementAmount } from "@/lib/duel/economy";
 import { Crown, Handshake, Skull, Trophy } from "lucide-react";
 import { AvatarIcon } from "@/components/duel/icons";
 import { CashoutCelebration } from "@/components/duel/CashoutCelebration";
+import { sfx } from "@/lib/duel/audio";
 import {
   ladderEliminations,
   ladderMultiplier,
@@ -55,6 +56,15 @@ function Result() {
   useEffect(() => {
     if (ready && !lastOutcome) navigate({ to: "/" });
   }, [ready, lastOutcome, navigate]);
+
+  useEffect(() => {
+    if (!lastOutcome || lastOutcome.ladderStreak != null) return;
+    if (lastOutcome.won) {
+      sfx.coin();
+      sfx.win();
+    } else if (!lastOutcome.tied) sfx.lose();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const won = lastOutcome?.won ?? false;
   const tied = lastOutcome?.tied ?? false;
