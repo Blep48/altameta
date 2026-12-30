@@ -7,6 +7,8 @@ import { formatEuro } from "@/lib/duel/economy";
 import { winRate } from "@/lib/duel/player";
 import { leagueForIndex, peakLeagueIndex } from "@/lib/duel/leagues";
 import { ladderPrizeUnits } from "@/lib/duel/ladder";
+import { Trophy, User, Volume2, VolumeX } from "lucide-react";
+import { AvatarIcon } from "@/components/duel/icons";
 import {
   getFriendSessions,
   isSessionCurrent,
@@ -164,7 +166,7 @@ function Home() {
           aria-label={muted ? "Unmute sounds" : "Mute sounds"}
           className="arcade-btn grid h-11 w-11 shrink-0 place-items-center rounded-full bg-accent text-lg"
         >
-          {muted ? "🔇" : "🔊"}
+          {muted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
         </button>
       </header>
 
@@ -181,7 +183,7 @@ function Home() {
           to="/profile"
           className="panel-inset flex shrink-0 items-center gap-3 rounded-xl px-3 py-2"
         >
-          <span className="text-2xl">{profile.avatar}</span>
+          <AvatarIcon avatar={profile.avatar} className="h-7 w-7 text-primary" />
           <span className="min-w-0">
             <span className="block max-w-[7rem] truncate text-sm font-semibold">
               {profile.username}
@@ -283,13 +285,13 @@ function Home() {
           to="/leaderboard"
           className="arcade-btn rounded-xl bg-cyan px-4 py-4 text-center font-pixel text-[10px] tracking-wider text-black"
         >
-          🏆 RANKS
+          <Trophy className="mr-2 inline h-4 w-4 align-[-2px]" /> RANKS
         </Link>
         <Link
           to="/profile"
           className="arcade-btn rounded-xl bg-accent px-4 py-4 text-center font-pixel text-[10px] tracking-wider text-white"
         >
-          👤 PROFILE
+          <User className="mr-2 inline h-4 w-4 align-[-2px]" /> PROFILE
         </Link>
       </section>
 
@@ -308,7 +310,7 @@ function Home() {
               key={m.id}
               className="panel-inset grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl px-4 py-3"
             >
-              <span className="text-xl">{m.opponentAvatar}</span>
+              <AvatarIcon avatar={m.opponentAvatar} className="h-6 w-6 text-cyan" />
               <span className="min-w-0">
                 <span className="block truncate text-sm font-semibold">
                   {m.opponentName}

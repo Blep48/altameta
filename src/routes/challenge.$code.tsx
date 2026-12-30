@@ -10,6 +10,7 @@ import {
   type FriendChallenge,
 } from "@/lib/duel/friend-challenges";
 import { MINIGAMES } from "@/lib/duel/games";
+import { GameIcon } from "@/components/duel/icons";
 export const Route = createFileRoute("/challenge/$code")({
   component: Challenge,
 });
@@ -131,7 +132,7 @@ function Challenge() {
     <Screen>
       <TopBar title="FRIEND CHALLENGE" back="/" />
       <div className="jackpot-banner relative mt-5 overflow-hidden rounded-2xl p-5 text-center">
-        <div className="text-5xl">{game?.icon ?? "🎮"}</div>
+        <div className="relative flex justify-center"><GameIcon id={game?.id ?? ""} className="h-14 w-14 text-gold" /></div>
         <h1 className="pixel-title relative mt-3 text-[15px] leading-relaxed text-gold">
           {game?.name ?? c.game_id.toUpperCase()}
         </h1>

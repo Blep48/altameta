@@ -3,6 +3,7 @@ import { Screen, TopBar } from "@/components/duel/Screen";
 import { useEffect, useState } from "react";
 import type { LeaderboardEntry } from "@/lib/duel/types";
 import { fetchLeaderboard } from "@/lib/duel/leaderboard";
+import { AvatarIcon } from "@/components/duel/icons";
 
 export const Route = createFileRoute("/leaderboard")({
   head: () => ({
@@ -65,7 +66,7 @@ function Leaderboard() {
             >
               {i + 1}
             </span>
-            <span className="text-xl">{e.avatar}</span>
+            <AvatarIcon avatar={e.avatar} className="h-6 w-6 text-cyan" />
             <span className="min-w-0">
               <span className="block truncate text-sm font-semibold">
                 {e.username}

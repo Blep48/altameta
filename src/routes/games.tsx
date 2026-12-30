@@ -10,6 +10,8 @@ import { MINIGAMES } from "@/lib/duel/games";
 import { useDuel } from "@/lib/duel/provider";
 import { formatEuro, WAGER_OPTIONS_EUR } from "@/lib/duel/economy";
 import type { MinigameMeta } from "@/lib/duel/types";
+import { Bird } from "lucide-react";
+import { GameIcon } from "@/components/duel/icons";
 
 export const Route = createFileRoute("/games")({ component: GameSelection });
 
@@ -63,7 +65,7 @@ function GameSelection() {
         </button>
         <div className="panel-inset mt-4 flex items-center gap-4 rounded-2xl p-5">
           <span className="led-screen grid h-20 w-20 shrink-0 place-items-center rounded-xl text-5xl">
-            {selected.icon}
+            <GameIcon id={selected.id} className="h-11 w-11 text-primary" />
           </span>
           <div className="min-w-0">
             <p className="font-display text-xl font-bold tracking-[0.16em]">
@@ -255,7 +257,7 @@ function GameSelection() {
             >
               <span className="flex shrink-0 items-center gap-2">
                 <span className="led-screen grid h-12 w-12 place-items-center rounded-lg text-2xl">
-                  {g.icon}
+                  <GameIcon id={g.id} className="h-6 w-6 text-primary" />
                 </span>
                 <GamePreview id={g.id} />
               </span>
@@ -323,9 +325,7 @@ function GamePreview({ id }: { id: string }) {
   if (id === "flappy")
     return (
       <span className={b}>
-        <span className="absolute left-2 top-5 inline-block -scale-x-100 text-base">
-          🐤
-        </span>
+        <Bird className="absolute left-2 top-4 h-5 w-5 -scale-x-100 text-gold" />
         <span className="absolute right-3 top-0 h-4 w-2 bg-primary" />
         <span className="absolute right-3 bottom-0 h-4 w-2 bg-primary" />
       </span>

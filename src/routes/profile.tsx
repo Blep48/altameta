@@ -5,6 +5,7 @@ import { AVATARS, winRate } from "@/lib/duel/player";
 import { formatEuro } from "@/lib/duel/economy";
 import { leagueForIndex, peakLeagueIndex } from "@/lib/duel/leagues";
 import { useAccount } from "@/components/duel/AccountGate";
+import { AvatarIcon } from "@/components/duel/icons";
 
 export const Route = createFileRoute("/profile")({
   head: () => ({
@@ -35,7 +36,7 @@ function Profile() {
       <TopBar title="PROFILE" back="/" />
 
       <section className="led-screen rounded-2xl px-5 py-6 text-center">
-        <span className="text-5xl">{profile.avatar}</span>
+        <span className="flex justify-center"><AvatarIcon avatar={profile.avatar} className="h-14 w-14 text-primary" /></span>
         <input
           readOnly={!!login}
           value={profile.username}
@@ -66,12 +67,12 @@ function Profile() {
               key={a}
               type="button"
               onClick={() => updateProfile({ avatar: a })}
-              aria-label={`Choose avatar ${a}`}
+              aria-label="Choose avatar"
               className={`grid h-12 place-items-center rounded-lg text-2xl transition-transform active:translate-y-0.5 ${
                 profile.avatar === a ? "jackpot-banner" : "panel-inset"
               }`}
             >
-              {a}
+              <AvatarIcon avatar={a} className="h-6 w-6" />
             </button>
           ))}
         </div>

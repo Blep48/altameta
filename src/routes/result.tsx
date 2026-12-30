@@ -3,6 +3,9 @@ import { useEffect, useState } from "react";
 import { Screen } from "@/components/duel/Screen";
 import { useDuel } from "@/lib/duel/provider";
 import { formatEuro, settlementAmount } from "@/lib/duel/economy";
+import { Crown, Handshake, Skull, Trophy } from "lucide-react";
+import { AvatarIcon } from "@/components/duel/icons";
+import { CashoutCelebration } from "@/components/duel/CashoutCelebration";
 import {
   ladderEliminations,
   ladderMultiplier,
@@ -38,7 +41,7 @@ function ladderCelebrationName(streak: number): string {
 }
 
 function Result() {
-  const { lastOutcome, profile, ready, canPlay, ladder, cashOutLadder } =
+  const { lastOutcome, profile, history, ready, canPlay, ladder, cashOutLadder } =
     useDuel();
   const navigate = useNavigate();
   const [animatedWin, setAnimatedWin] = useState(0);
@@ -47,7 +50,7 @@ function Result() {
     streak: number;
     eliminations: number;
   } | null>(null);
-  const [animatedCashout, setAnimatedCashout] = useState(0);
+  const [celebrating, setCelebrating] = useState(true);
 
   useEffect(() => {
     if (ready && !lastOutcome) navigate({ to: "/" });
@@ -114,30 +117,26 @@ function Result() {
     return () => cancelAnimationFrame(frame);
   }, [lastOutcome, ladderShownPrize]);
 
-  useEffect(() => {
-    if (!cashout) return;
-    const started = performance.now();
-    let frame = 0;
-    const tick = (now: number) => {
-      const p = Math.min(1, (now - started) / 1600);
-      const eased = 1 - Math.pow(1 - p, 4);
-      setAnimatedCashout(Math.round(cashout.amount * eased));
-      if (p < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [cashout]);
-
   if (!lastOutcome) return null;
 
   if (cashout) {
-    const checkpoints = Array.from(
-      { length: Math.min(cashout.streak, 12) },
-      (_, i) => cashout.streak - Math.min(cashout.streak, 12) + i + 1,
-    );
-    const progress = cashout.amount
-      ? Math.min(1, animatedCashout / cashout.amount)
-      : 0;
+    const opponents = history
+      .filter((h) => h.ladderStreak != null && h.won)
+      .sort((a, b) => (a.ladderStreak ?? 0) - (b.ladderStreak ?? 0))
+      .slice(-cashout.streak)
+      .map((h) => ({ name: h.opponentName, avatar: h.opponentAvatar }));
+    if (celebrating)
+      return (
+        <CashoutCelebration
+          amount={cashout.amount}
+          streak={cashout.streak}
+          wagerEur={lastOutcome.wagerEur}
+          playerName={profile.username}
+          playerAvatar={profile.avatar}
+          opponents={opponents}
+          onDone={() => setCelebrating(false)}
+        />
+      );
     return (
       <Screen className="justify-center">
         <div className="jackpot-banner animate-pop relative overflow-hidden rounded-2xl px-5 py-7 text-center">
@@ -145,56 +144,68 @@ function Result() {
           <p className="relative font-pixel text-[11px] uppercase leading-relaxed tracking-wider text-gold">
             ∞ LADDER CASH OUT
           </p>
-          <div className="mx-auto mt-6 flex h-64 max-w-xs items-stretch gap-4 text-left">
-            <div className="relative w-5 shrink-0 rounded-full border-2 border-black/60 bg-secondary shadow-[inset_0_3px_8px_rgba(0,0,0,0.8)]">
-              <div
-                className="absolute bottom-0 left-0 w-full rounded-full bg-[linear-gradient(180deg,#ffe066,#ffd23f_55%,#3dff6e)] shadow-[0_0_16px_rgba(255,210,63,0.8)] transition-[height] duration-75"
-                style={{ height: `${progress * 100}%` }}
-              />
-              {checkpoints.map((streak, i) => (
-                <span
-                  key={streak}
-                  className="absolute left-1/2 h-3.5 w-3.5 -translate-x-1/2 rounded-full border-2 border-black/60 bg-gold shadow-[0_0_10px_rgba(255,210,63,0.9)]"
-                  style={{
-                    bottom: `${((i + 1) / checkpoints.length) * 100}%`,
-                    transform: "translate(-50%,50%)",
-                  }}
-                />
-              ))}
-            </div>
-            <div className="relative flex-1">
-              {checkpoints.map((streak, i) => {
-                const reached = progress >= (i + 1) / checkpoints.length;
-                return (
-                  <div
-                    key={streak}
-                    className="absolute left-0 right-0 -translate-y-1/2"
-                    style={{
-                      bottom: `${((i + 1) / checkpoints.length) * 100}%`,
-                    }}
-                  >
-                    <span
-                      className={`text-[10px] font-bold uppercase tracking-[.12em] ${reached ? "text-primary" : "text-muted-foreground"}`}
-                    >
-                      {ladderEliminations(streak)} players ·{" "}
+          <p className="relative mt-3 font-pixel text-[8px] uppercase leading-relaxed tracking-wider text-primary/85">
+            {cashout.streak} wins · {cashout.eliminations} players eliminated
+          </p>
+          <p className="relative mt-3 break-all font-display text-5xl font-black tabular-nums text-gold [text-shadow:3px_3px_0_rgba(0,0,0,0.6),0_0_30px_rgba(255,210,63,0.55)]">
+            {formatEuro(cashout.amount)}
+          </p>
+          <p className="relative mt-2 text-xs text-muted-foreground">
+            Final multiplier {ladderMultiplier(cashout.streak).toFixed(2)}× on a
+            €{lastOutcome.wagerEur} stake
+          </p>
+        </div>
+
+        <section className="mt-5">
+          <h2 className="font-pixel text-[9px] uppercase leading-relaxed tracking-wider text-gold">
+            The climb
+          </h2>
+          <ul className="mt-3 space-y-2">
+            {Array.from({ length: cashout.streak }, (_, i) => {
+              const opp = opponents[i];
+              return (
+                <li
+                  key={i}
+                  className="panel-inset grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl px-4 py-3"
+                >
+                  <span className="font-pixel text-[9px] text-gold">
+                    W{i + 1}
+                  </span>
+                  <span className="flex min-w-0 items-center gap-2">
+                    {opp && (
+                      <AvatarIcon avatar={opp.avatar} className="h-5 w-5 shrink-0 text-accent" />
+                    )}
+                    <span className="min-w-0">
+                      <span className="block truncate text-sm font-semibold">
+                        {opp?.name ?? `Player ${i + 1}`}
+                      </span>
+                      <span className="block text-[11px] text-muted-foreground">
+                        absorbed their {ladderMultiplier(i).toFixed(2)}×
+                      </span>
+                    </span>
+                  </span>
+                  <span className="text-right">
+                    <span className="block font-display text-base font-black tabular-nums text-primary">
+                      {ladderMultiplier(i + 1).toFixed(2)}×
+                    </span>
+                    <span className="block text-[11px] tabular-nums text-muted-foreground">
                       {formatEuro(
                         Math.round(
-                          lastOutcome.wagerEur * 100 * ladderMultiplier(streak),
+                          lastOutcome.wagerEur * 100 * ladderMultiplier(i + 1),
                         ),
                       )}
                     </span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-          <p className="relative mt-5 font-pixel text-[8px] uppercase leading-relaxed tracking-wider text-primary/80">
-            {cashout.streak} wins · cash out secured
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="mt-3 text-center text-[11px] leading-relaxed text-muted-foreground">
+            Every win doubles the field you represent: {cashout.streak} wins
+            means {cashout.eliminations} players eliminated in total.
           </p>
-          <p className="relative mt-3 break-all font-display text-5xl font-black tabular-nums text-gold [text-shadow:3px_3px_0_rgba(0,0,0,0.6),0_0_30px_rgba(255,210,63,0.55)]">
-            {formatEuro(animatedCashout)}
-          </p>
-        </div>
+        </section>
+
         <button
           type="button"
           onClick={() => navigate({ to: "/" })}
@@ -215,7 +226,7 @@ function Result() {
       >
         {won && <CoinRain />}
         <p aria-hidden className="relative text-4xl">
-          {tied ? "🤝" : won ? <span className="winner-bounce">🏆</span> : "💀"}
+          {tied ? <Handshake className="mx-auto h-10 w-10 text-cyan" /> : won ? <span className="winner-bounce"><Trophy className="h-11 w-11 text-gold" /></span> : <Skull className="mx-auto h-10 w-10 text-destructive" />}
         </p>
         <h1
           className={`pixel-title relative mt-3 text-[1.35rem] leading-snug ${
@@ -449,6 +460,7 @@ function Result() {
                   } catch {
                     return;
                   }
+                  setCelebrating(true);
                   setCashout({ amount, streak, eliminations });
                 }}
                 className="arcade-btn relative mt-3 w-full rounded-xl bg-gold py-4 font-pixel text-[10px] tracking-wider text-black"
@@ -508,10 +520,10 @@ function Side({
     >
       {highlight && (
         <span aria-hidden className="winner-bounce absolute -top-3 left-1/2 -translate-x-1/2 text-xl">
-          👑
+          <Crown className="h-6 w-6 text-gold" />
         </span>
       )}
-      <span className="relative text-3xl">{avatar}</span>
+      <span className="relative flex justify-center"><AvatarIcon avatar={avatar} className="h-9 w-9 text-primary" /></span>
       <span className="relative mt-1.5 block truncate font-pixel text-[8px] uppercase leading-relaxed tracking-wider text-muted-foreground">
         {name}
       </span>

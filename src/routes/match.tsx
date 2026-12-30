@@ -4,6 +4,7 @@ import { Screen } from "@/components/duel/Screen";
 import { useDuel } from "@/lib/duel/provider";
 import { resetGameTrack, sfx, startMusic } from "@/lib/duel/audio";
 import type { ActiveMatch } from "@/lib/duel/types";
+import { AvatarIcon } from "@/components/duel/icons";
 import {
   getFriendChallenge,
   getFriendSession,
@@ -176,7 +177,7 @@ function Matchmaking() {
               />
             ))}
             <span className="led-screen relative grid h-24 w-24 place-items-center rounded-full text-4xl">
-              {profile.avatar}
+              <AvatarIcon avatar={profile.avatar} className="h-11 w-11 text-primary" />
             </span>
           </div>
           <h1 className="pixel-title mt-8 text-center text-[15px] leading-relaxed text-primary">
@@ -235,7 +236,7 @@ function Fighter({
 }) {
   return (
     <div className="min-w-0 panel-inset rounded-xl px-3 py-5 text-center">
-      <span className="text-4xl">{avatar}</span>
+      <span className="flex justify-center"><AvatarIcon avatar={avatar} className="h-10 w-10 text-primary" /></span>
       <span className="mt-2 block truncate font-pixel text-[8px] uppercase leading-relaxed tracking-wider">{name}</span>
       <span className="block text-xs tabular-nums text-muted-foreground">
         {rating} MMR
