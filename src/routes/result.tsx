@@ -140,20 +140,21 @@ function Result() {
       : 0;
     return (
       <Screen className="justify-center">
-        <div className="animate-pop rounded-[2rem] border border-primary bg-primary/10 px-5 py-7 text-center neon-glow">
-          <p className="text-[11px] font-black uppercase tracking-[.32em] text-primary">
+        <div className="jackpot-banner animate-pop relative overflow-hidden rounded-2xl px-5 py-7 text-center">
+          <CoinRain />
+          <p className="relative font-pixel text-[11px] uppercase leading-relaxed tracking-wider text-gold">
             ∞ LADDER CASH OUT
           </p>
           <div className="mx-auto mt-6 flex h-64 max-w-xs items-stretch gap-4 text-left">
-            <div className="relative w-5 shrink-0 rounded-full bg-secondary">
+            <div className="relative w-5 shrink-0 rounded-full border-2 border-black/60 bg-secondary shadow-[inset_0_3px_8px_rgba(0,0,0,0.8)]">
               <div
-                className="absolute bottom-0 left-0 w-full rounded-full bg-primary transition-[height] duration-75"
+                className="absolute bottom-0 left-0 w-full rounded-full bg-[linear-gradient(180deg,#ffe066,#ffd23f_55%,#3dff6e)] shadow-[0_0_16px_rgba(255,210,63,0.8)] transition-[height] duration-75"
                 style={{ height: `${progress * 100}%` }}
               />
               {checkpoints.map((streak, i) => (
                 <span
                   key={streak}
-                  className="absolute left-1/2 h-3 w-3 -translate-x-1/2 rounded-full border border-primary bg-background"
+                  className="absolute left-1/2 h-3.5 w-3.5 -translate-x-1/2 rounded-full border-2 border-black/60 bg-gold shadow-[0_0_10px_rgba(255,210,63,0.9)]"
                   style={{
                     bottom: `${((i + 1) / checkpoints.length) * 100}%`,
                     transform: "translate(-50%,50%)",
@@ -187,17 +188,17 @@ function Result() {
               })}
             </div>
           </div>
-          <p className="mt-5 text-[10px] uppercase tracking-[.2em] text-muted-foreground">
+          <p className="relative mt-5 font-pixel text-[8px] uppercase leading-relaxed tracking-wider text-primary/80">
             {cashout.streak} wins · cash out secured
           </p>
-          <p className="mt-2 break-all font-display text-4xl font-black tabular-nums text-primary text-glow">
+          <p className="relative mt-3 break-all font-display text-5xl font-black tabular-nums text-gold [text-shadow:3px_3px_0_rgba(0,0,0,0.6),0_0_30px_rgba(255,210,63,0.55)]">
             {formatEuro(animatedCashout)}
           </p>
         </div>
         <button
           type="button"
           onClick={() => navigate({ to: "/" })}
-          className="mt-6 w-full arcade-btn rounded-xl bg-primary py-5 font-display text-lg font-black tracking-[.22em] text-primary-foreground"
+          className="arcade-btn mt-6 w-full rounded-xl bg-primary py-5 font-pixel text-[12px] tracking-wider text-primary-foreground"
         >
           BACK TO HOME
         </button>
@@ -208,15 +209,17 @@ function Result() {
   return (
     <Screen>
       <div
-        className={`animate-pop rounded-3xl border px-5 py-6 text-center ${
-          won
-            ? "border-primary bg-primary/10 neon-glow"
-            : "border-destructive bg-destructive/10"
+        className={`animate-pop relative overflow-hidden rounded-2xl px-5 py-7 text-center ${
+          won || tied ? "jackpot-banner" : "gameover-banner"
         }`}
       >
+        {won && <CoinRain />}
+        <p aria-hidden className="relative text-4xl">
+          {tied ? "🤝" : won ? <span className="winner-bounce">🏆</span> : "💀"}
+        </p>
         <h1
-          className={`font-display text-4xl font-bold tracking-[0.3em] ${
-            won ? "text-primary text-glow" : "text-destructive"
+          className={`pixel-title relative mt-3 text-[1.35rem] leading-snug ${
+            won || tied ? "text-gold" : "text-destructive"
           }`}
         >
           {tied
@@ -227,7 +230,7 @@ function Result() {
                 : "ALTAMETA"
               : "BASSAMETA"}
         </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <p className="relative mt-3 font-pixel text-[8px] uppercase leading-relaxed tracking-wider text-foreground/85">
           {tied
             ? ladderMatch
               ? "Same streak. Your ladder continues."
@@ -240,8 +243,8 @@ function Result() {
         </p>
       </div>
 
-      <div className="mt-5 text-center">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+      <div className="led-screen mt-5 rounded-xl px-4 py-5 text-center">
+        <p className="font-pixel text-[8px] uppercase leading-relaxed tracking-wider text-primary/75">
           {tied
             ? ladderMatch
               ? "Ladder preserved"
@@ -255,7 +258,7 @@ function Result() {
                 : "Lost"}
         </p>
         <p
-          className={`mt-2 font-display text-6xl font-black tabular-nums transition-transform ${won ? "text-primary text-glow" : "text-destructive"}`}
+          className={`mt-2 break-all font-display text-6xl font-black tabular-nums ${won || tied ? "text-gold [text-shadow:3px_3px_0_rgba(0,0,0,0.65),0_0_34px_rgba(255,210,63,0.55)]" : "text-destructive [text-shadow:3px_3px_0_rgba(0,0,0,0.65)]"}`}
         >
           {tied
             ? formatEuro(
@@ -292,7 +295,7 @@ function Result() {
           }
           highlight={won}
         />
-        <span className="font-display text-xl font-bold text-accent">VS</span>
+        <span className="font-pixel text-sm text-accent [text-shadow:2px_2px_0_rgba(0,0,0,0.7)]">VS</span>
         <Side
           avatar={lastOutcome.opponentAvatar}
           name={lastOutcome.opponentName}
@@ -313,7 +316,7 @@ function Result() {
         />
       </section>
       {(rhythm || precision || direction || monkey || survival) && (
-        <p className="mt-2 text-center text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+        <p className="mt-3 text-center font-pixel text-[8px] uppercase leading-relaxed tracking-wider text-cyan">
           {survival
             ? lastOutcome.gameId === "knife"
               ? "Knives landed"
@@ -349,7 +352,7 @@ function Result() {
         />
       </section>
 
-      <p className="mt-3 text-center text-xs text-muted-foreground tabular-nums">
+      <p className="panel-inset mt-4 rounded-xl px-3 py-3 text-center text-xs leading-relaxed text-muted-foreground tabular-nums">
         Balance {formatEuro(profile.coins)} · Rating {profile.rating}
         {survival
           ? ` · ${survival.playerScore} ${scoreUnit} · Opponent ${survival.opponentScore} · Seed #${survival.seed.toString(36).slice(-6)}`
@@ -373,16 +376,16 @@ function Result() {
 
       {!rhythm && !precision && !direction && !monkey && !survival && (
         <section className="mt-6">
-          <h2 className="text-[11px] font-semibold uppercase tracking-[0.25em] text-muted-foreground">
+          <h2 className="font-pixel text-[9px] uppercase leading-relaxed tracking-wider text-gold">
             Round breakdown
           </h2>
           <ul className="mt-3 space-y-2">
             {lastOutcome.rounds.map((r) => (
               <li
                 key={r.round}
-                className="grid grid-cols-[auto_1fr_1fr] items-center gap-3 rounded-xl border border-border bg-card px-4 py-2 text-sm tabular-nums"
+                className="panel-inset grid grid-cols-[auto_1fr_1fr] items-center gap-3 rounded-lg px-4 py-2.5 text-sm tabular-nums"
               >
-                <span className="text-muted-foreground">R{r.round}</span>
+                <span className="font-pixel text-[9px] text-gold">R{r.round}</span>
                 <span
                   className={r.falseStart ? "text-destructive" : "text-primary"}
                 >
@@ -398,13 +401,13 @@ function Result() {
       )}
 
       {ladderMatch && ladder && lastOutcome.gameId === ladder.gameId && (
-        <section className="mt-7 rounded-3xl border border-primary/60 bg-primary/10 p-5 text-center">
+        <section className="jackpot-banner relative mt-7 overflow-hidden rounded-2xl p-5 text-center">
           {ladder.active && (won || tied) ? (
             <>
-              <p className="text-[10px] font-bold uppercase tracking-[.25em] text-primary">
+              <p className="relative font-pixel text-[9px] uppercase leading-relaxed tracking-wider text-gold">
                 ∞ THE LADDER · STREAK {ladder.streak}
               </p>
-              <p className="mt-2 font-display text-4xl font-black text-primary">
+              <p className="relative mt-3 font-display text-5xl font-black text-gold [text-shadow:3px_3px_0_rgba(0,0,0,0.6),0_0_30px_rgba(255,210,63,0.55)]">
                 {ladderMultiplier(ladder.streak).toFixed(1)}×
               </p>
               <p className="mt-1 text-xs text-muted-foreground">
@@ -431,7 +434,7 @@ function Result() {
                     },
                   })
                 }
-                className="mt-4 w-full arcade-btn rounded-xl bg-primary py-4 font-display text-sm font-black tracking-[.16em] text-primary-foreground"
+                className="arcade-btn relative mt-4 w-full rounded-xl bg-primary py-4 font-pixel text-[10px] tracking-wider text-primary-foreground"
               >
                 CONTINUE · RISK THE RUN
               </button>
@@ -448,14 +451,14 @@ function Result() {
                   }
                   setCashout({ amount, streak, eliminations });
                 }}
-                className="mt-2 w-full rounded-2xl border border-primary py-4 font-display text-sm font-black tracking-[.16em] text-primary"
+                className="arcade-btn relative mt-3 w-full rounded-xl bg-gold py-4 font-pixel text-[10px] tracking-wider text-black"
               >
                 CASH OUT · {formatEuro(ladderPrizeUnits(ladder))}
               </button>
             </>
           ) : (
             <>
-              <p className="font-display text-xl font-black text-destructive">
+              <p className="relative font-pixel text-[13px] leading-relaxed text-destructive">
                 LADDER RUN OVER
               </p>
               <p className="mt-2 text-xs text-muted-foreground">
@@ -469,7 +472,7 @@ function Result() {
       <div className="mt-8 space-y-3">
         <Link
           to="/games"
-          className={`block arcade-btn rounded-xl bg-primary py-5 text-center font-display text-xl font-bold tracking-[0.25em] text-primary-foreground ${
+          className={`arcade-btn block rounded-xl bg-primary py-5 text-center font-pixel text-[13px] tracking-wider text-primary-foreground ${
             canPlay ? "" : "pointer-events-none opacity-40"
           }`}
         >
@@ -477,7 +480,7 @@ function Result() {
         </Link>
         <Link
           to="/"
-          className="block panel-inset rounded-xl py-4 text-center font-display text-sm font-bold tracking-[0.25em]"
+          className="arcade-btn block rounded-xl bg-secondary py-4 text-center font-pixel text-[10px] tracking-wider text-foreground"
         >
           BACK TO HOME
         </Link>
@@ -499,17 +502,22 @@ function Side({
 }) {
   return (
     <div
-      className={`min-w-0 rounded-2xl border px-3 py-5 text-center ${
-        highlight ? "border-primary bg-card" : "border-border bg-card"
+      className={`relative min-w-0 rounded-xl px-3 py-5 text-center ${
+        highlight ? "jackpot-banner" : "panel-inset"
       }`}
     >
-      <span className="text-3xl">{avatar}</span>
-      <span className="mt-1 block truncate text-xs uppercase tracking-[0.15em] text-muted-foreground">
+      {highlight && (
+        <span aria-hidden className="winner-bounce absolute -top-3 left-1/2 -translate-x-1/2 text-xl">
+          👑
+        </span>
+      )}
+      <span className="relative text-3xl">{avatar}</span>
+      <span className="relative mt-1.5 block truncate font-pixel text-[8px] uppercase leading-relaxed tracking-wider text-muted-foreground">
         {name}
       </span>
       <span
-        className={`mt-1 block font-display text-2xl font-bold tabular-nums ${
-          highlight ? "text-primary" : "text-foreground"
+        className={`relative mt-1 block font-display text-2xl font-bold tabular-nums ${
+          highlight ? "text-gold" : "text-foreground"
         }`}
       >
         {value}
@@ -529,7 +537,7 @@ function Delta({
 }) {
   return (
     <div className="panel-inset rounded-xl px-4 py-3 text-center">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+      <p className="font-pixel text-[8px] uppercase leading-relaxed tracking-wider text-muted-foreground">
         {label}
       </p>
       <p
@@ -540,5 +548,30 @@ function Delta({
         {value}
       </p>
     </div>
+  );
+}
+
+function CoinRain() {
+  const coins = [
+    { left: "6%", delay: "0s" },
+    { left: "16%", delay: "0.7s" },
+    { left: "27%", delay: "1.4s" },
+    { left: "38%", delay: "0.3s" },
+    { left: "49%", delay: "1.1s" },
+    { left: "60%", delay: "0.5s" },
+    { left: "71%", delay: "1.7s" },
+    { left: "82%", delay: "0.9s" },
+    { left: "92%", delay: "1.3s" },
+  ];
+  return (
+    <span aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+      {coins.map((c) => (
+        <span
+          key={c.left}
+          className="coin-rain"
+          style={{ left: c.left, animationDelay: c.delay }}
+        />
+      ))}
+    </span>
   );
 }

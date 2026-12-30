@@ -604,7 +604,7 @@ export function ServerArena({ game }: { game: Game }) {
         onPointerCancel={() => {
           pointer.current = null;
         }}
-        className="relative min-h-0 flex-1 overflow-hidden border-y border-border bg-card"
+        className="relative min-h-0 flex-1 overflow-hidden border-y-4 border-black/60 bg-[radial-gradient(120%_100%_at_50%_0%,#241b45,#120c26_70%)] shadow-[inset_0_0_50px_rgba(0,0,0,0.65)]"
       >
         <canvas ref={canvas} className="pointer-events-none absolute inset-0" />
         {press > 0 && (

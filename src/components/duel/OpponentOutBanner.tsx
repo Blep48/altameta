@@ -24,7 +24,7 @@ export function OpponentOutBanner({
   return (
     <aside
       aria-label="Opponent result"
-      className="pointer-events-none h-12 shrink-0 border-y border-primary/30 bg-primary/10 px-3 py-1.5 text-center"
+      className="pointer-events-none h-12 shrink-0 border-y-2 border-gold/60 bg-[linear-gradient(90deg,rgba(255,46,154,0.25),rgba(255,210,63,0.25),rgba(34,211,238,0.25))] px-3 py-1.5 text-center"
     >
       <p className="text-[10px] font-bold uppercase tracking-wider text-primary">
         {opponentName} {progress.forfeited ? "FORFEITED" : "OUT"} ·{" "}

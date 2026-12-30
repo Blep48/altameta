@@ -212,7 +212,7 @@ function GameSelection() {
                   params: { code: share.code },
                 });
               }}
-              className="mt-3 rounded-xl bg-primary px-5 py-3 text-xs font-bold text-primary-foreground"
+              className="arcade-btn mt-3 rounded-lg bg-primary px-5 py-3 font-pixel text-[9px] tracking-wider text-primary-foreground"
             >
               SHARE INVITE
             </button>
@@ -223,7 +223,7 @@ function GameSelection() {
                   params: { code: share.code },
                 })
               }
-              className="ml-2 mt-3 rounded-xl border border-primary px-5 py-3 text-xs font-bold text-primary"
+              className="arcade-btn ml-2 mt-3 rounded-lg bg-gold px-5 py-3 font-pixel text-[9px] tracking-wider text-black"
             >
               PLAY NOW
             </button>

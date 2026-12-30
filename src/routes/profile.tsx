@@ -34,7 +34,7 @@ function Profile() {
     <Screen>
       <TopBar title="PROFILE" back="/" />
 
-      <section className="panel-inset rounded-2xl px-5 py-6 text-center">
+      <section className="led-screen rounded-2xl px-5 py-6 text-center">
         <span className="text-5xl">{profile.avatar}</span>
         <input
           readOnly={!!login}
@@ -44,9 +44,9 @@ function Profile() {
             updateProfile({ username: e.target.value.toUpperCase() })
           }
           aria-label="Username"
-          className="mt-3 w-full rounded-xl border border-border bg-background px-3 py-2 text-center font-display text-lg font-bold tracking-[0.2em] outline-none focus:border-primary"
+          className="panel-inset mt-3 w-full rounded-lg px-3 py-2.5 text-center font-display text-lg font-bold tracking-[0.2em] text-foreground outline-none focus:border-primary"
         />
-        <p className="mt-3 text-[11px] font-bold uppercase tracking-[.22em] text-accent">
+        <p className="mt-3 font-pixel text-[9px] uppercase leading-relaxed tracking-wider text-accent">
           {leagueForIndex(
             peakLeagueIndex(profile.rating, profile.peakLeagueIndex),
           )}
@@ -57,7 +57,7 @@ function Profile() {
       </section>
 
       <section className="mt-5">
-        <h2 className="text-[11px] font-semibold uppercase tracking-[0.25em] text-muted-foreground">
+        <h2 className="font-pixel text-[9px] uppercase leading-relaxed tracking-wider text-gold">
           Avatar
         </h2>
         <div className="mt-3 grid grid-cols-6 gap-2">
@@ -67,10 +67,8 @@ function Profile() {
               type="button"
               onClick={() => updateProfile({ avatar: a })}
               aria-label={`Choose avatar ${a}`}
-              className={`grid h-12 place-items-center rounded-xl border text-2xl transition-transform active:scale-95 ${
-                profile.avatar === a
-                  ? "border-primary bg-primary/15"
-                  : "border-border bg-card"
+              className={`grid h-12 place-items-center rounded-lg text-2xl transition-transform active:translate-y-0.5 ${
+                profile.avatar === a ? "jackpot-banner" : "panel-inset"
               }`}
             >
               {a}
@@ -96,7 +94,7 @@ function Profile() {
       </section>
 
       <section className="mt-6">
-        <h2 className="text-[11px] font-semibold uppercase tracking-[0.25em] text-muted-foreground">
+        <h2 className="font-pixel text-[9px] uppercase leading-relaxed tracking-wider text-gold">
           Verified highscores
         </h2>
         <div className="mt-3 grid grid-cols-2 gap-3">
@@ -115,7 +113,7 @@ function Profile() {
         <button
           type="button"
           onClick={() => void login.logout()}
-          className="mt-5 rounded-xl border border-border p-3"
+          className="arcade-btn mt-5 w-full rounded-xl bg-destructive p-3.5 font-pixel text-[9px] tracking-wider text-white"
         >
           LOG OUT · {login.username}
         </button>

@@ -232,10 +232,10 @@ export function AccountGate({ children }: { children: ReactNode }) {
   const errorPanel =
     status === "error" ? (
       <main className="fixed inset-0 z-[100] mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-4 bg-background p-6">
-        <h1 className="font-display text-2xl font-bold">Progress not synced</h1>
+        <h1 className="pixel-title text-[15px] leading-relaxed text-destructive">Progress not synced</h1>
         <p role="alert">{error}</p>
         <button
-          className="rounded-xl bg-primary p-3 text-primary-foreground"
+          className="arcade-btn rounded-xl bg-primary p-3.5 font-pixel text-[10px] tracking-wider text-primary-foreground"
           onClick={() =>
             queue.current
               ? void saveNow.current().catch(() => {})
@@ -245,7 +245,7 @@ export function AccountGate({ children }: { children: ReactNode }) {
           Retry
         </button>
         <button
-          className="rounded-xl border border-border p-3"
+          className="arcade-btn rounded-xl bg-secondary p-3.5 font-pixel text-[10px] tracking-wider text-foreground"
           onClick={() => {
             if (
               confirm(

@@ -107,15 +107,15 @@ function Home() {
       )}
       {withdrawOpen && (
         <div className="fixed inset-0 z-40 grid place-items-end bg-black/65 p-4 sm:place-items-center">
-          <div className="w-full max-w-md rounded-[2rem] border border-border bg-card p-5">
-            <p className="font-display text-xl font-black tracking-[.18em]">
+          <div className="panel-inset w-full max-w-md rounded-2xl p-5">
+            <p className="font-pixel text-[13px] leading-relaxed text-gold">
               WITHDRAW
             </p>
             <p className="mt-1 text-xs text-muted-foreground">
               This removes demo funds from your balance. No real payment is
               sent.
             </p>
-            <div className="mt-5 flex items-center rounded-2xl border border-border bg-background px-4">
+            <div className="led-screen mt-5 flex items-center rounded-xl px-4">
               <span className="text-2xl text-primary">€</span>
               <input
                 inputMode="decimal"
@@ -135,14 +135,14 @@ function Home() {
               type="button"
               onClick={() => void submitWithdraw()}
               disabled={withdrawBusy || !canWithdraw}
-              className="mt-5 w-full rounded-2xl bg-primary py-4 font-display font-black tracking-[.18em] text-primary-foreground"
+              className="arcade-btn mt-5 w-full rounded-xl bg-primary py-4 font-pixel text-[10px] tracking-wider text-primary-foreground"
             >
               {withdrawBusy ? "PROCESSING…" : "WITHDRAW DEMO BALANCE"}
             </button>
             <button
               type="button"
               onClick={() => setWithdrawOpen(false)}
-              className="mt-2 w-full rounded-2xl border border-border py-3 text-xs font-bold tracking-[.18em]"
+              className="arcade-btn mt-3 w-full rounded-xl bg-secondary py-3 font-pixel text-[9px] tracking-wider text-foreground"
             >
               CANCEL
             </button>

@@ -175,14 +175,14 @@ function Matchmaking() {
                 style={{ animationDelay: `${i * 0.66}s` }}
               />
             ))}
-            <span className="relative grid h-24 w-24 place-items-center rounded-full border border-border bg-card text-4xl">
+            <span className="led-screen relative grid h-24 w-24 place-items-center rounded-full text-4xl">
               {profile.avatar}
             </span>
           </div>
-          <h1 className="mt-8 font-display text-xl font-bold tracking-[0.25em] text-foreground">
+          <h1 className="pixel-title mt-8 text-center text-[15px] leading-relaxed text-primary">
             {error || "SEARCHING…"}
           </h1>
-          <p className="mt-2 text-sm text-muted-foreground">
+          <p className="mt-3 text-center font-pixel text-[8px] uppercase leading-relaxed tracking-wider text-cyan">
             {ladderMode
               ? `Finding a survivor at the same streak${ladder?.streak ? ` · ${ladder.streak} wins` : ""}`
               : `Finding an opponent near ${profile.rating} MMR`}
@@ -190,14 +190,14 @@ function Matchmaking() {
           <button
             type="button"
             onClick={abort}
-            className="mt-10 rounded-xl border border-border px-6 py-3 text-sm font-semibold text-muted-foreground"
+            className="arcade-btn mt-10 rounded-xl bg-destructive px-6 py-3.5 font-pixel text-[9px] tracking-wider text-white"
           >
             Cancel
           </button>
         </div>
       ) : (
         <div className="w-full animate-pop">
-          <p className="text-center font-display text-sm tracking-[0.3em] text-primary">
+          <p className="coin-blink text-center font-pixel text-[11px] leading-relaxed tracking-wider text-gold">
             OPPONENT FOUND
           </p>
           <div className="mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
@@ -206,7 +206,7 @@ function Matchmaking() {
               name={profile.username}
               rating={profile.rating}
             />
-            <span className="font-display text-2xl font-bold text-accent">
+            <span className="font-pixel text-base text-accent [text-shadow:2px_2px_0_rgba(0,0,0,0.7)]">
               VS
             </span>
             <Fighter
@@ -215,7 +215,7 @@ function Matchmaking() {
               rating={found.opponent.rating}
             />
           </div>
-          <p className="mt-8 text-center text-sm text-muted-foreground">
+          <p className="mt-8 text-center font-pixel text-[8px] uppercase leading-relaxed tracking-wider text-muted-foreground">
             Loading arena…
           </p>
         </div>
@@ -236,7 +236,7 @@ function Fighter({
   return (
     <div className="min-w-0 panel-inset rounded-xl px-3 py-5 text-center">
       <span className="text-4xl">{avatar}</span>
-      <span className="mt-2 block truncate text-sm font-semibold">{name}</span>
+      <span className="mt-2 block truncate font-pixel text-[8px] uppercase leading-relaxed tracking-wider">{name}</span>
       <span className="block text-xs tabular-nums text-muted-foreground">
         {rating} MMR
       </span>

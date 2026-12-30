@@ -130,9 +130,9 @@ function Challenge() {
   return (
     <Screen>
       <TopBar title="FRIEND CHALLENGE" back="/" />
-      <div className="mt-5 rounded-3xl border border-primary/40 bg-card p-5 text-center">
+      <div className="jackpot-banner relative mt-5 overflow-hidden rounded-2xl p-5 text-center">
         <div className="text-5xl">{game?.icon ?? "🎮"}</div>
-        <h1 className="mt-2 font-display text-2xl font-black tracking-[.18em]">
+        <h1 className="pixel-title relative mt-3 text-[15px] leading-relaxed text-gold">
           {game?.name ?? c.game_id.toUpperCase()}
         </h1>
         <p className="mt-2 text-sm">
@@ -140,7 +140,7 @@ function Challenge() {
           <b>{c.guest_name || "waiting for friend…"}</b> · €{c.wager_eur}{" "}
           {c.payment_mode === "in_person" ? "IN PERSON" : "demo"}
         </p>
-        <p className="mt-4 text-[10px] uppercase tracking-[.2em] text-muted-foreground">
+        <p className="relative mt-4 font-pixel text-[8px] uppercase leading-relaxed tracking-wider text-primary/80">
           Challenge expires in
         </p>
         <p className="font-display text-2xl font-black tabular-nums text-primary">
@@ -162,7 +162,7 @@ function Challenge() {
         />
       </div>
       {both && (
-        <div className="mt-4 rounded-2xl border border-primary/40 bg-primary/10 p-4 text-center">
+        <div className="led-screen mt-4 rounded-xl p-4 text-center">
           <p className="font-display text-xl font-black text-primary">
             {winner === "tie"
               ? "TIE"
@@ -187,7 +187,7 @@ function Challenge() {
           (mine.role === "guest" && c.guest_score == null)) && (
           <button
             onClick={play}
-            className="mt-5 w-full arcade-btn rounded-xl bg-primary py-5 font-display text-lg font-black tracking-[.18em] text-primary-foreground"
+            className="arcade-btn mt-5 w-full rounded-xl bg-primary py-5 font-pixel text-[12px] tracking-wider text-primary-foreground"
           >
             PLAY YOUR RUN
           </button>
@@ -196,7 +196,7 @@ function Challenge() {
         <button
           disabled={accepting}
           onClick={accept}
-          className="mt-5 w-full arcade-btn rounded-xl bg-primary py-5 font-display text-lg font-black tracking-[.18em] text-primary-foreground"
+          className="arcade-btn mt-5 w-full rounded-xl bg-primary py-5 font-pixel text-[12px] tracking-wider text-primary-foreground"
         >
           ACCEPT & PLAY
         </button>
@@ -238,7 +238,7 @@ function Score({
       <p className="mt-2 font-display text-2xl font-black tabular-nums">
         {score == null ? "—" : score}
       </p>
-      <p className="text-[9px] uppercase tracking-[.16em] text-muted-foreground">
+      <p className="font-pixel text-[7px] uppercase leading-relaxed tracking-wider text-muted-foreground">
         {score == null ? "not played" : mode === "low" ? "lower wins" : "score"}
       </p>
     </div>

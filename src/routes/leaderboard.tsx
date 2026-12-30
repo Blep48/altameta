@@ -43,7 +43,7 @@ function Leaderboard() {
   return (
     <Screen>
       <TopBar title="LEADERBOARD" back="/" />
-      <p className="text-center text-xs uppercase tracking-[0.2em] text-muted-foreground">
+      <p className="text-center font-pixel text-[8px] uppercase leading-relaxed tracking-wider text-gold">
         {error ||
           (myRank
             ? `You are #${myRank} in the top ${entries.length}`
@@ -54,14 +54,12 @@ function Leaderboard() {
         {entries.map((e, i) => (
           <li
             key={e.id}
-            className={`grid grid-cols-[2rem_auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border px-3 py-3 ${
-              e.isPlayer
-                ? "border-primary bg-primary/10 neon-glow"
-                : "border-border bg-card"
+            className={`grid grid-cols-[2.4rem_auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl px-3 py-3 ${
+              e.isPlayer ? "jackpot-banner" : "panel-inset"
             }`}
           >
             <span
-              className={`text-center font-display text-sm font-bold tabular-nums ${
+              className={`text-center font-pixel text-[11px] tabular-nums ${
                 i < 3 ? "text-gold" : "text-muted-foreground"
               }`}
             >
@@ -72,7 +70,7 @@ function Leaderboard() {
               <span className="block truncate text-sm font-semibold">
                 {e.username}
                 {e.isPlayer && (
-                  <span className="ml-2 text-[10px] text-primary">YOU</span>
+                  <span className="ml-2 rounded bg-primary px-1.5 py-0.5 font-pixel text-[7px] text-primary-foreground">YOU</span>
                 )}
               </span>
               <span className="block text-[11px] text-muted-foreground tabular-nums">
