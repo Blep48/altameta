@@ -173,25 +173,25 @@ function Home() {
         </button>
       </header>
 
-      <section className="led-screen mt-6 flex items-center justify-between rounded-xl px-4 py-4">
+      <section className="led-screen mt-6 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 overflow-hidden rounded-xl px-4 py-4">
         <div className="min-w-0">
-          <p className="font-pixel text-[8px] uppercase leading-relaxed tracking-wider text-primary/70">
+          <p className="truncate font-pixel text-[8px] uppercase leading-relaxed tracking-wider text-primary/70">
             Credit · Demo
           </p>
-          <p className="font-display text-3xl font-bold tabular-nums text-primary">
+          <p className="whitespace-nowrap font-display text-[clamp(1.3rem,6.5vw,1.875rem)] font-bold leading-tight tabular-nums text-primary">
             {formatEuro(profile.coins)}
           </p>
         </div>
         <Link
           to="/profile"
-          className="panel-inset flex shrink-0 items-center gap-3 rounded-xl px-3 py-2"
+          className="panel-inset flex min-w-0 max-w-[46vw] items-center gap-2.5 rounded-xl px-3 py-2"
         >
           <AvatarIcon avatar={profile.avatar} className="h-7 w-7 text-primary" />
           <span className="min-w-0">
-            <span className="block max-w-[7rem] truncate text-sm font-semibold">
+            <span className="block max-w-[6.5rem] truncate text-sm font-semibold">
               {profile.username}
             </span>
-            <span className="block text-xs text-muted-foreground tabular-nums">
+            <span className="block max-w-[6.5rem] truncate text-xs text-muted-foreground tabular-nums">
               {leagueForIndex(
                 peakLeagueIndex(profile.rating, profile.peakLeagueIndex),
               )}{" "}
@@ -318,7 +318,7 @@ function Home() {
                 <span className="block truncate text-sm font-semibold">
                   {m.opponentName}
                 </span>
-                <span className="block text-xs text-muted-foreground tabular-nums">
+                <span className="block max-w-[6.5rem] truncate text-xs text-muted-foreground tabular-nums">
                   {m.gameId === "reaction"
                     ? `${m.playerAvgMs} ms vs ${m.opponentAvgMs} ms`
                     : `${m.playerAvgMs} vs ${m.opponentAvgMs}`}

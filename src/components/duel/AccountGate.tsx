@@ -217,7 +217,7 @@ export function AccountGate({ children }: { children: ReactNode }) {
     return (
       <Context.Provider value={null}>
         <button
-          className="fixed right-2 top-1 z-50 rounded bg-background/90 px-2 text-[10px] text-muted-foreground"
+          className="arcade-btn fixed bottom-[max(6.5rem,env(safe-area-inset-bottom))] right-3 z-50 rounded-full bg-secondary px-3 py-2 font-pixel text-[8px] tracking-wider text-foreground"
           onClick={() => {
             localStorage.removeItem("altameta:guest");
             setGuest(false);
@@ -266,7 +266,7 @@ export function AccountGate({ children }: { children: ReactNode }) {
       value={{ username: user.email?.split("@")[0] ?? "", logout }}
     >
       <div
-        className="fixed right-2 top-1 z-50 rounded bg-background/90 px-2 text-[10px] text-muted-foreground"
+        className="arcade-btn fixed bottom-[max(6.5rem,env(safe-area-inset-bottom))] right-3 z-50 rounded-full bg-secondary px-3 py-2 font-pixel text-[8px] tracking-wider text-foreground"
         role="status"
       >
         {status === "saving" ? "Saving…" : "Saved to account"}
@@ -287,9 +287,9 @@ function LoginForm({ onSkip }: { onSkip: () => void }) {
   const [error, setError] = useState("");
   return (
     <main className="cabinet-bezel relative mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center overflow-hidden bg-background px-6 py-10 sm:my-5 sm:min-h-[calc(100dvh-2.5rem)] sm:rounded-[1.6rem]">
-      <div aria-hidden className="marquee-strip absolute inset-x-0 top-0 flex items-center justify-between px-4 py-2">
+      <div aria-hidden className="marquee-strip absolute inset-x-0 top-0 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-2">
         <span className="font-pixel text-[9px] text-black/80">ALTAMETA</span>
-        <span className="coin-blink font-pixel text-[8px] text-black/80">INSERT COIN</span>
+        <span className="coin-blink truncate text-center font-pixel text-[8px] text-black/80">INSERT COIN</span>
         <span className="font-pixel text-[9px] text-black/80">1P · 2P</span>
       </div>
       <h1 className="pixel-title text-center text-[1.7rem] leading-none text-primary">

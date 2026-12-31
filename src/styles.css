@@ -408,3 +408,8 @@
       0 5px 0 oklch(0 0 0 / 0.5);
   }
 }
+
+/* Anti-overlap guardrails: nothing may paint over its neighbour */
+html, body { overflow-x: clip; }
+main, section, header, footer, div { min-width: 0; }
+img, svg, canvas { max-width: 100%; }

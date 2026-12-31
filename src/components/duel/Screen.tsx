@@ -36,11 +36,11 @@ export function Screen({
       <main className="cabinet-bezel relative flex w-full flex-1 flex-col overflow-hidden bg-background sm:rounded-[1.6rem]">
         {/* marquee */}
         <div aria-hidden className="relative shrink-0">
-          <div className="marquee-strip flex items-center justify-between px-4 py-2">
+          <div className="marquee-strip grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-2">
             <span className="font-pixel text-[9px] tracking-wider text-black/80">
               ALTAMETA
             </span>
-            <span className="coin-blink font-pixel text-[8px] tracking-wider text-black/80">
+            <span className="coin-blink truncate text-center font-pixel text-[8px] tracking-wider text-black/80">
               INSERT COIN
             </span>
             <span className="font-pixel text-[9px] tracking-wider text-black/80">
