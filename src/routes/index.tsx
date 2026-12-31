@@ -55,16 +55,19 @@ function Home() {
     let live = true;
     leaveGame();
     const update = () => {
-      if (live)
-        setSessions(
-          Object.values(getFriendSessions())
-            .filter((s) => isSessionCurrent(s))
-            .map((s) => s.code),
-        );
+      if (!live) return;
+      const next = Object.values(getFriendSessions())
+        .filter((s) => isSessionCurrent(s))
+        .map((s) => s.code);
+      setSessions((prev) =>
+        prev.length === next.length && prev.every((c, i) => c === next[i])
+          ? prev
+          : next,
+      );
     };
     update();
     void refreshFriendExpirations().then(update);
-    const timer = setInterval(update, 1000);
+    const timer = setInterval(update, 5000);
     return () => {
       live = false;
       clearInterval(timer);

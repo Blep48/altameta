@@ -3,6 +3,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type ReactNode,
@@ -139,14 +140,17 @@ function useDuelState() {
       setWager(n);
     }
   }, []);
-  const toggleMuted = () => {
-    const next = !muted;
-    setMuted(next);
-    setAudioMuted(next);
-    storage.write(STORAGE_KEYS.muted, next);
-  };
+  const toggleMuted = useCallback(() => {
+    setMuted((prev) => {
+      const next = !prev;
+      setAudioMuted(next);
+      storage.write(STORAGE_KEYS.muted, next);
+      return next;
+    });
+  }, []);
   const account = view?.account ?? empty;
-  return {
+  return useMemo(
+    () => ({
     ready: !!view,
     error,
     refresh,
@@ -168,8 +172,26 @@ function useDuelState() {
     cancelMatch: leaveGame,
     wagerEur: view?.activeMatch?.wagerEur ?? wagerEur,
     setWagerEur,
-    canPlay: !!view && account.profile.coins >= wagerEur * 100,
-  };
+      canPlay: !!view && account.profile.coins >= wagerEur * 100,
+    }),
+    [
+      view,
+      error,
+      refresh,
+      account,
+      muted,
+      toggleMuted,
+      updateProfile,
+      findMatch,
+      startLadder,
+      continueLadder,
+      startFriendMatch,
+      cashOutLadder,
+      withdrawDemoBalance,
+      leaveGame,
+      wagerEur,
+    ],
+  );
 }
 const DuelContext = createContext<ReturnType<typeof useDuelState> | null>(null);
 export function DuelProvider({ children }: { children: ReactNode }) {
