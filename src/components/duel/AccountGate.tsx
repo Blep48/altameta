@@ -265,12 +265,14 @@ export function AccountGate({ children }: { children: ReactNode }) {
     <Context.Provider
       value={{ username: user.email?.split("@")[0] ?? "", logout }}
     >
-      <div
-        className="arcade-btn fixed bottom-[max(6.5rem,env(safe-area-inset-bottom))] right-3 z-50 rounded-full bg-secondary px-3 py-2 font-pixel text-[8px] tracking-wider text-foreground"
-        role="status"
-      >
-        {status === "saving" ? "Saving…" : "Saved to account"}
-      </div>
+      {status === "saving" && (
+        <div
+          className="pointer-events-none fixed bottom-[max(6.5rem,env(safe-area-inset-bottom))] right-3 z-50 rounded-full border border-primary/40 bg-[#17102e]/95 px-3 py-1.5 font-pixel text-[7px] uppercase tracking-wider text-primary"
+          role="status"
+        >
+          Saving…
+        </div>
+      )}
       {errorPanel}
       {boundId === user.id && (
         <div key={`${user.id}:${generation}`}>{children}</div>
